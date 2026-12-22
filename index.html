@@ -1,0 +1,681 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cyber security awareness</title>
+<meta name="claude:search" content="An interactive cyber security awareness website built from a slide deck. Visitors read the sections on threats, threat actors, phishing, passwords and MFA, social engineering, ransomware, public Wi-Fi and incident response. Clicking any card opens a detail panel with more information and a defence tip. Also called a security awareness training page or online cyber safety guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single scrolling page that follows the deck's 14 slides in order.
+   Each card opens a detail panel. Dark is the default, matching the deck. */
+:root {
+  --bg: #05080f;
+  --panel: #0f1521;
+  --card: #141c2b;
+  --line: #233042;
+  --fg: #f2f6fa;
+  --muted: #9baabe;
+  --accent: #00dcff;
+  --green: #37e191;
+  --red: #ff4655;
+  --amber: #ffc446;
+  --violet: #915fff;
+  --focus: #00dcff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f2f6fa;
+    --panel: #e4ebf3;
+    --card: #ffffff;
+    --line: #c5d2e0;
+    --fg: #0f1521;
+    --muted: #46566c;
+    --accent: #006f8a;
+    --green: #17703f;
+    --red: #b8202e;
+    --amber: #7d5600;
+    --violet: #5a33c4;
+    --focus: #006f8a;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f2f6fa;
+  --panel: #e4ebf3;
+  --card: #ffffff;
+  --line: #c5d2e0;
+  --fg: #0f1521;
+  --muted: #46566c;
+  --accent: #006f8a;
+  --green: #17703f;
+  --red: #b8202e;
+  --amber: #7d5600;
+  --violet: #5a33c4;
+  --focus: #006f8a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; text-wrap: balance; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 24px 56px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+
+/* Top navigation */
+.nav { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 8px 20px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.nav a {
+  color: var(--muted); text-decoration: none; font-size: 13px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--panel);
+}
+.nav a:hover, .nav a:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+
+/* Hero */
+.hero { padding-block: 40px 36px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; }
+.hero .mono { color: var(--accent); }
+.hero h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 700; margin-top: 10px; letter-spacing: -.01em; }
+.hero h1 span { display: block; color: var(--muted); font-weight: 500; font-size: .62em; margin-top: 6px; }
+.hero .tag { margin-top: 18px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--fg); font-size: 14px; letter-spacing: .12em; }
+.hero .tag b { color: var(--green); font-weight: 500; }
+.term {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--muted); min-width: 0;
+}
+.term p { margin: 4px 0; }
+.term .deny { color: var(--red); }
+.term .ok { color: var(--green); }
+.term .hint { margin-top: 16px; color: var(--accent); font-size: 12px; }
+.hero-cta { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.btn {
+  display: inline-block; text-decoration: none; font: 600 14px/1 Inter, system-ui, sans-serif;
+  border-radius: 8px; padding: 12px 16px; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer;
+}
+.btn.solid { background: var(--accent); color: var(--bg); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Sections */
+.sec { padding-block: 44px 8px; border-top: 1px solid var(--line); margin-top: 28px; scroll-margin-top: 16px; }
+.sec-h { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 22px; }
+.num { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--accent); font-size: 14px; padding-top: 6px; }
+.sec-h h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 700; }
+.lede { color: var(--muted); margin-top: 8px; font-size: 16px; }
+.hint-line { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
+.stack { display: grid; gap: 14px; min-width: 0; }
+
+/* Clickable cards */
+.card {
+  --c: var(--accent);
+  display: flex; flex-direction: column; gap: 8px; text-align: left; min-width: 0;
+  background: var(--card); color: inherit; font: inherit;
+  border: 1px solid var(--line); border-radius: 12px; padding: 20px; cursor: pointer;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover, .card:focus-visible { border-color: var(--c); transform: translateY(-2px); outline: none; }
+.card:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+.card .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; color: var(--c); }
+.card h3 { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.card p { color: var(--muted); font-size: 14px; }
+.card .more { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--c); }
+.card.big .k { font-family: "Space Grotesk", Inter, sans-serif; font-size: 40px; letter-spacing: 0; font-weight: 700; line-height: 1; }
+.card.big h3 { font-size: 16px; font-weight: 600; color: var(--fg); }
+.card.line { flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px; }
+.card.line .k { flex: 0 0 auto; min-width: 84px; }
+.card.line h3 { font-size: 16px; }
+.card.line p { font-size: 13px; }
+.card.line .body { display: grid; gap: 2px; min-width: 0; }
+
+.card[data-c="red"] { --c: var(--red); }
+.card[data-c="amber"] { --c: var(--amber); }
+.card[data-c="green"] { --c: var(--green); }
+.card[data-c="violet"] { --c: var(--violet); }
+
+/* Example and mock panels (clearly labelled) */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+.panel h3 { font-size: 18px; margin-bottom: 10px; }
+.example-tag { display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: var(--amber); border: 1px dashed var(--amber); border-radius: 6px; padding: 3px 8px; margin-bottom: 12px; }
+.mail { background: var(--card); border-radius: 10px; padding: 18px; border: 1px solid var(--line); }
+.mail .subj { font-weight: 700; color: var(--red); }
+.mail p { margin-top: 10px; color: var(--muted); }
+.fake-btn { display: inline-block; margin-top: 14px; padding: 10px 14px; border-radius: 6px; background: var(--red); color: #fff; font: 600 13px Inter, sans-serif; cursor: default; user-select: none; }
+.note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.banner {
+  background: var(--panel); border: 1px solid var(--line); border-left: 0; border-radius: 12px; padding: 18px 22px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between;
+}
+.banner strong { font-family: "Space Grotesk", Inter, sans-serif; font-size: 17px; }
+.banner span { color: var(--muted); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; color: var(--fg); background: var(--card); }
+.locked { color: var(--red); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .08em; }
+.impact { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.pass-dots { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--green); letter-spacing: .3em; margin: 10px 0 0; }
+.mfa-eq { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 14px; }
+.mfa-eq span { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: var(--card); }
+.mfa-eq b { color: var(--accent); align-self: center; font-weight: 500; }
+.threat-hint { font-size: 14px; color: var(--muted); }
+.list-plain { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+
+/* Lifecycle flow arrows (visual only) */
+.flow { position: relative; }
+
+/* Detail dialog */
+dialog {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--fg);
+  width: min(580px, calc(100vw - 32px)); max-height: 86vh; padding: 0; overflow: auto;
+}
+dialog::backdrop { background: rgba(5, 8, 15, .72); }
+.dlg-in { padding: 26px 26px 22px; display: grid; gap: 14px; }
+.dlg-in .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; color: var(--accent); }
+.dlg-in h3 { font-size: 24px; font-weight: 700; }
+.dlg-in .s { color: var(--muted); font-size: 15px; }
+.dlg-in h4 { font-size: 13px; font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+.dlg-in ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.dlg-in li { font-size: 15px; }
+.tip { border: 1px solid var(--green); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+.tip b { color: var(--green); font-weight: 600; display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; margin-bottom: 4px; }
+.dlg-close {
+  justify-self: start; font: 600 14px Inter, sans-serif; color: var(--bg); background: var(--accent);
+  border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+}
+.dlg-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+footer strong { color: var(--fg); font-family: "Space Grotesk", Inter, sans-serif; font-size: 16px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .card.line { flex-direction: column; align-items: flex-start; }
+  .card.line .k { min-width: 0; }
+  .sec-h { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .num { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Sections">
+    <a href="#fundamentals">What it is</a>
+    <a href="#threats">Threats</a>
+    <a href="#actors">Attackers</a>
+    <a href="#lifecycle">Attack flow</a>
+    <a href="#phishing">Phishing</a>
+    <a href="#passwords">Passwords &amp; MFA</a>
+    <a href="#manipulation">Social engineering</a>
+    <a href="#ransomware">Ransomware</a>
+    <a href="#wifi">Public Wi-Fi</a>
+    <a href="#hacked">If you are hacked</a>
+    <a href="#numbers">By the numbers</a>
+    <a href="#check">5-second check</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="mono">College presentation</p>
+      <h1>Cyber Security<span>Awareness Program</span></h1>
+      <p class="tag">UNDERSTAND THE THREAT. <b>CONTROL THE RISK.</b></p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#fundamentals">Start the session</a>
+        <a class="btn" href="#check">Jump to the 5-second check</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Terminal illustration">
+      <p class="deny">&gt; access denied</p>
+      <p>&gt; scanning...</p>
+      <p class="ok">&gt; threat actor identified</p>
+      <p class="hint">Cards with a “Learn more” link open a detail panel.</p>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section class="sec" id="fundamentals">
+    <header class="sec-h"><span class="num">01</span><div><h2>What is Cyber Security?</h2><p class="lede">Protecting digital systems, identities, networks and data.</p></div></header>
+    <div class="grid" data-grid="fundamentals"></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="threats">
+    <header class="sec-h"><span class="num">02</span><div><h2>What Are We Defending Against?</h2><p class="lede">Common threats that target people and organizations.</p></div></header>
+    <div class="grid" data-grid="threats"></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="actors">
+    <header class="sec-h"><span class="num">03</span><div><h2>Meet the Threat Actor</h2><p class="lede">Attackers may use deception, stolen credentials or malicious software.</p></div></header>
+    <div class="banner" style="margin-bottom:16px"><strong>IMPORTANT</strong><span>This explains attack patterns for awareness — not instructions for breaking into systems.</span></div>
+    <div class="grid" data-grid="actors"></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="lifecycle">
+    <header class="sec-h"><span class="num">04</span><div><h2>How a Cyber Attack Typically Happens</h2><p class="lede">A simplified awareness model.</p></div></header>
+    <div class="grid" data-grid="lifecycle"></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="phishing">
+    <header class="sec-h"><span class="num">05</span><div><h2>Phishing: The Fake Message Trap</h2><p class="lede">Attackers create urgency so people act before they verify.</p></div></header>
+    <div class="split">
+      <div class="panel">
+        <span class="example-tag">EXAMPLE ONLY · DO NOT CLICK</span>
+        <div class="mail">
+          <p class="subj">URGENT: ACCOUNT ACTION REQUIRED</p>
+          <p>Your account will be locked today. Verify your information immediately to avoid losing access.</p>
+          <span class="fake-btn" aria-hidden="true">VERIFY NOW</span>
+        </div>
+        <p class="note">Never rush a security decision.</p>
+      </div>
+      <div>
+        <p class="hint-line">Red flags to watch for. Select one to see why it matters.</p>
+        <div class="stack" data-grid="flags"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec" id="passwords">
+    <header class="sec-h"><span class="num">06</span><div><h2>Your First Line of Defense</h2><p class="lede">Strong, unique passwords + MFA make account takeover harder.</p></div></header>
+    <div class="grid" data-grid="pw"></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="manipulation">
+    <header class="sec-h"><span class="num">07</span><div><h2>Social Engineering</h2><p class="lede">Sometimes the easiest target is not the computer — it is the person.</p></div></header>
+    <div class="grid" data-grid="manip" style="margin-bottom:16px"></div>
+    <div class="banner"><strong>DEFENSE:</strong><span>Pause &nbsp;•&nbsp; Verify independently &nbsp;•&nbsp; Never share OTPs or passwords</span></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec" id="ransomware">
+    <header class="sec-h"><span class="num">08</span><div><h2>Ransomware</h2><p class="lede">Malware can encrypt files and disrupt access to systems.</p></div></header>
+    <div class="split">
+      <div class="panel">
+        <span class="example-tag">ILLUSTRATION</span>
+        <h3 class="locked">YOUR FILES ARE LOCKED</h3>
+        <div class="chips" aria-hidden="true"><span class="chip">FILE_1.docx</span><span class="chip">FILE_2.xlsx</span><span class="chip">FILE_3.pdf</span><span class="chip">FILE_4.jpg</span></div>
+        <p class="impact"><b>IMPACT:</b> Data unavailable &nbsp;•&nbsp; Business disruption &nbsp;•&nbsp; Recovery costs</p>
+      </div>
+      <div>
+        <p class="hint-line">Prevention. Select a card for details.</p>
+        <div class="stack" data-grid="prevent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="sec" id="wifi">
+    <header class="sec-h"><span class="num">09</span><div><h2>Public Wi-Fi: Convenience vs. Caution</h2><p class="lede">Treat unfamiliar networks as untrusted.</p></div></header>
+    <div class="split">
+      <div class="panel">
+        <h3>PUBLIC Wi-Fi</h3>
+        <p class="locked" style="color:var(--amber)">UNKNOWN NETWORK</p>
+        <p class="note">Assume anyone else on an open network can see or tamper with unencrypted traffic. Protect your accounts before you connect.</p>
+      </div>
+      <div>
+        <p class="hint-line">Select a tip for more detail.</p>
+        <div class="stack" data-grid="wifi"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="hacked">
+    <header class="sec-h"><span class="num">10</span><div><h2>If You Think You Are Hacked</h2><p class="lede">Fast, calm response can reduce further damage.</p></div></header>
+    <div class="grid" data-grid="hacked"></div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="numbers">
+    <header class="sec-h"><span class="num">11</span><div><h2>Cyber Security, by the Numbers</h2><p class="lede">Why awareness training is the highest-leverage defense.</p></div></header>
+    <div class="grid" data-grid="stats"></div>
+    <p class="note" style="margin-top:14px">Sources: Verizon 2025 Data Breach Investigations Report; IBM Cost of a Data Breach Report 2025.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec" id="check">
+    <header class="sec-h"><span class="num">12</span><div><h2>The 5-Second Security Check</h2><p class="lede">Before you click, share, download or approve — pause for five seconds.</p></div></header>
+    <div class="grid" data-grid="check" style="margin-bottom:16px"></div>
+    <div class="banner"><strong>CYBER SECURITY IS EVERYONE'S RESPONSIBILITY.</strong><span>STOP. THINK. VERIFY.</span></div>
+  </section>
+
+  <footer>
+    <strong>Thank you — Questions?</strong>
+    <span>Presented by: ____________________</span>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-in">
+    <p class="k" id="dlg-k"></p>
+    <h3 id="dlg-t"></h3>
+    <p class="s" id="dlg-s"></p>
+    <h4>Key points</h4>
+    <ul id="dlg-p"></ul>
+    <div class="tip"><b>DEFEND</b><span id="dlg-d"></span></div>
+    <button class="dlg-close" type="button" id="dlg-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+const T = {
+  /* 01 What is cyber security */
+  devices: { k: "DEVICES", t: "Phones, laptops & servers",
+    s: "Every connected device is a possible way in. Attackers look for the one that is updated least often.",
+    p: ["Phones, laptops, tablets, servers and smart devices store data and run software that can contain flaws.", "A lost or stolen device exposes everything stored on it, so a screen lock and encryption matter.", "Old software stops receiving security fixes, which leaves known weaknesses open."],
+    d: "Turn on automatic updates, use a screen lock, enable device encryption and set up a way to locate or wipe a lost device." },
+  identity: { k: "IDENTITY", t: "Accounts, passwords & MFA",
+    s: "Your accounts are the keys to your email, bank and social media. Control of one account can open many others.",
+    p: ["Email is often the master account, because password resets are sent there.", "Passwords are often stolen through phishing, data breaches or reuse, so a password alone is weak protection.", "Multi-factor authentication (MFA) asks for a second proof of identity, so a stolen password alone is not enough."],
+    d: "Use a unique password for each account, a password manager, and MFA on every important account." },
+  data: { k: "DATA", t: "Personal & business information",
+    s: "Names, phone numbers, photos, bank details and work files all have value to criminals.",
+    p: ["Criminals combine small pieces of information to guess passwords or write convincing scam messages.", "Data you no longer need still carries risk while it is stored and forgotten.", "Business data often includes customer details, which carry legal duties in many places."],
+    d: "Share only what is needed, review app permissions and privacy settings, and keep backups of important files." },
+  networks: { k: "NETWORKS", t: "Wi-Fi, websites & services",
+    s: "Connections carry your data between your device and the services you use. Unsafe networks and fake websites can expose or steal it.",
+    p: ["A hotspot can copy the name of a real Wi-Fi network to trick people into connecting.", "HTTPS (the padlock) encrypts traffic between your browser and a site, but it does not prove the site itself is genuine.", "Routers need firmware updates and a strong admin password, just like any other device."],
+    d: "Check the exact web address, use WPA2 or WPA3 for home Wi-Fi, and update your router's firmware." },
+
+  /* 02 Threats */
+  phishing: { k: "PHISHING", t: "Fake messages & websites",
+    s: "Messages and pages that pretend to be someone you trust, in order to steal information or deliver malware.",
+    p: ["Attackers send emails, texts (smishing) or calls (vishing) pretending to be a bank, employer, delivery service or government office.", "The goal is to steal passwords, one-time passwords (OTPs) or card details, or to deliver malware through a link or attachment.", "The statistics in this deck list phishing as the most common way attackers first get in."],
+    d: "Go to the real site or app yourself, or call a number you already know, rather than using the link or number in the message." },
+  malware: { k: "MALWARE", t: "Malicious software",
+    s: "Software built to harm, spy on or control a device without the owner's consent.",
+    p: ["Malware is an umbrella term that includes viruses, worms, trojans, spyware, keyloggers and adware.", "It often arrives through pirated software, fake updates, infected attachments or malicious downloads.", "Some malware runs quietly so the owner does not notice for a long time."],
+    d: "Install software only from official stores or vendors, keep security software up to date, and be careful with unexpected files." },
+  takeover: { k: "ACCOUNT TAKEOVER", t: "Stolen credentials",
+    s: "An attacker gains control of your account and can read your data, send messages or lock you out.",
+    p: ["Attackers try passwords leaked in old breaches on other sites. This is called credential stuffing.", "They may trick a victim into giving a code, or move a phone number through a SIM swap.", "Once inside, attackers often change recovery email addresses and phone numbers to lock the owner out."],
+    d: "Use unique passwords, enable MFA (an authenticator app or passkey is best), and check login alerts and recovery settings regularly." },
+  ransomware: { k: "RANSOMWARE", t: "Files locked for extortion",
+    s: "Malware that encrypts your files and demands payment for the key to unlock them.",
+    p: ["Many attacks also steal data first and threaten to publish it. This is called double extortion.", "Recovery is very hard without clean backups, and paying does not guarantee you get your data back.", "Ransomware often spreads from one device to others on the same network."],
+    d: "Keep offline or separate backups, install updates promptly, and never open attachments or macros you did not expect." },
+  social: { k: "SOCIAL ENGINEERING", t: "Manipulation & impersonation",
+    s: "Attacks that target people rather than machines, using a believable story to get someone to act.",
+    p: ["Common forms include pretexting (a false identity), baiting (a tempting USB stick or download) and tailgating (following someone through a secure door).", "It works because it exploits trust, fear, urgency and the wish to be helpful.", "Staff who verify unusual requests stop most of these attacks."],
+    d: "Verify any unusual request through a separate channel you already trust before acting." },
+  datatheft: { k: "DATA THEFT", t: "Unauthorized access to information",
+    s: "Information is copied or taken without permission, often through a compromised account or an insider.",
+    p: ["Stolen data is sold, used for fraud, or used to attack other people.", "Many places require organizations to notify affected people after a breach.", "Unusual downloads and logins at odd hours are common early signs."],
+    d: "Limit access to people who need it, encrypt sensitive data and watch for unusual downloads or logins." },
+
+  /* 03 Threat actors */
+  blackhat: { k: "BLACK HAT", t: "Malicious / illegal activity", c: "red",
+    s: "Black hat hackers break into systems for personal gain, revenge, political motives or simply to cause damage. Their activity is illegal because it is done without permission.",
+    p: ["Typical goals include stealing money or data, selling access, extortion such as ransomware, and disrupting services.", "They rely on phishing, reused passwords, unpatched software and social engineering as much as on technical skill.", "Many work in organized groups, and some sell tools and services to other criminals.", "The legal consequences can be severe in most countries."],
+    d: "Most black hat attacks succeed through basic gaps. Updates, MFA and staff awareness block a large share of them." },
+  grayhat: { k: "GRAY HAT", t: "May operate without clear authorization", c: "amber",
+    s: "Gray hat hackers look for security flaws without permission, often to report them. They may still cross legal or ethical lines while doing so.",
+    p: ["They may test a company's system without authorization and then contact the owner.", "Their intent is often not malicious, but unauthorized access is still illegal in many places.", "Some demand payment or publicity after disclosure, which turns a helpful act into pressure."],
+    d: "Real security research happens only with written permission and a clear reporting process." },
+  whitehat: { k: "WHITE HAT", t: "Authorized security testing", c: "green",
+    s: "White hat hackers, also called ethical hackers, test systems with the owner's permission to find and fix weaknesses before criminals do.",
+    p: ["Common roles include penetration testers, security analysts and bug bounty participants.", "Work is defined by a written scope, agreed rules and a report that helps the owner fix problems.", "Bug bounty programs pay researchers who report flaws through official channels."],
+    d: "Learn on systems you own, or on labs and programs built for practice, and only test what you are allowed to test." },
+
+  /* 04 Lifecycle */
+  recon: { k: "1 · RECON", t: "Find information about the target",
+    s: "Attackers collect public details first, such as staff names, job titles, email formats and the software a company uses.",
+    p: ["Sources include social media, company websites, job posts and data leaked in past breaches.", "The more an attacker knows, the more convincing the next message will be."],
+    d: "Limit what you post publicly about your job, daily routine and family, and check what is visible about you online." },
+  deception: { k: "2 · DECEPTION", t: "Phishing / impersonation",
+    s: "The attacker contacts the target while pretending to be someone trusted, such as IT support, a manager or a bank.",
+    p: ["The message creates urgency or curiosity so the target acts before checking.", "Fake login pages are built to look exactly like real ones."],
+    d: "Pause and verify the request through a channel you already know." },
+  initial: { k: "3 · INITIAL ACCESS", t: "A victim or weakness opens a path",
+    s: "A person clicks a link, enters a password or runs a file, or a system with an unpatched flaw is reached.",
+    p: ["Once inside, an attacker can look for accounts with more power.", "This is the step where awareness is most effective, because it is the first point where the attack can be stopped."],
+    d: "Report anything suspicious immediately. Early detection stops the chain." },
+  impact: { k: "4 · IMPACT", t: "Data theft, disruption or encryption",
+    s: "The attacker steals data, disrupts services or locks files to demand payment.",
+    p: ["Impact can include financial loss, lost customer trust, downtime and legal costs.", "Attackers often wait quietly inside a network before they act."],
+    d: "Divide networks into segments, limit admin rights and keep backups isolated, so one compromised account cannot reach everything." },
+  response: { k: "5 · RESPONSE", t: "Detect → report → recover",
+    s: "Quick detection and a calm, planned response limit the damage.",
+    p: ["Detection comes from alerts, unusual behaviour and reports from people.", "A tested incident plan makes recovery faster and less stressful."],
+    d: "Know who to contact at your organization and follow the steps in the \u201cIf you think you are hacked\u201d section." },
+
+  /* 05 Red flags */
+  "flag-urgency": { k: "RED FLAG", t: "Urgency or fear — “act now or lose access”",
+    s: "Attackers want you to act before you think.",
+    p: ["Real organizations rarely threaten immediate account closure through an unexpected email or text.", "Pressure is a tool. The more urgent the message, the more carefully you should check it."],
+    d: "Take a breath and check the claim through the official app or website you type in yourself." },
+  "flag-sender": { k: "RED FLAG", t: "Unknown or lookalike sender address",
+    s: "The sender looks familiar, but the address is slightly different.",
+    p: ["Lookalike domains change one letter, add a word or use a different ending.", "Display names are easy to fake, so the name shown is not proof of who sent the message."],
+    d: "Check the full address, not just the name shown." },
+  "flag-links": { k: "RED FLAG", t: "Suspicious or shortened links",
+    s: "Links can hide where they really lead.",
+    p: ["Shortened links hide the real destination.", "Misspelled domains and strange subdomains are common tricks."],
+    d: "Hover over a link on a computer, or press and hold it on a phone, to see the real address before opening it." },
+  "flag-secrets": { k: "RED FLAG", t: "Request for password, OTP, or card details",
+    s: "Nobody legitimate needs your password, OTP or card details through a message or a call.",
+    p: ["Banks and employers do not ask you to share your password or one-time password (OTP).", "An OTP is meant for you alone. Sharing it gives an attacker access to your account."],
+    d: "Never share passwords, OTPs or card details with anyone who contacts you." },
+  "flag-spelling": { k: "RED FLAG", t: "Spelling and grammar mistakes",
+    s: "Mistakes are a warning sign, but not the only one.",
+    p: ["Skilled attackers write well, so a clean message is not proof of safety.", "Generic greetings such as “Dear customer” and unusual formatting still matter."],
+    d: "Treat errors as a reason to slow down, not as the only test." },
+  "flag-offers": { k: "RED FLAG", t: "Offers that feel too good to be true",
+    s: "Prizes, refunds and investment returns are common bait.",
+    p: ["Unexpected winnings from a contest you never entered are a scam.", "Scammers often ask you to pay a fee to receive a prize or refund."],
+    d: "If an offer sounds too good, check it independently before you respond." },
+
+  /* 06 Passwords & MFA */
+  password: { k: "PASSWORD", t: "Use a long, unique password or passphrase.",
+    s: "Each account needs its own password, so that one breach does not open all of them.",
+    p: ["Never reuse the same password across sites. One leaked password can be tried everywhere.", "Aim for 12 or more characters. A passphrase of several unrelated words is strong and easier to remember.", "A trusted password manager can generate and store a different password for every account."],
+    d: "Let a password manager generate and store a unique password for every account." },
+  mfa: { k: "MFA", t: "Password + authenticator / OTP",
+    s: "A second step that proves who you are, even if the password is known to an attacker.",
+    p: ["MFA combines something you know (a password) with something you have (a phone app or security key) or something you are (a fingerprint).", "Authenticator apps and hardware security keys resist phishing better than SMS codes, which can be intercepted or redirected through a SIM swap.", "Deny unexpected approval prompts. Attackers sometimes send repeated push requests hoping you will tap “approve” by mistake, and then report it."],
+    d: "Turn on MFA for email, banking and social media first. Passkeys, where offered, are a strong choice." },
+
+  /* 07 Social engineering */
+  fear: { k: "FEAR", t: "“Your account is blocked.”",
+    s: "Fear stops careful thinking and pushes people to act quickly.",
+    p: ["Scammers threaten blocked accounts, arrests, lawsuits or lost money.", "The threat is designed to make you act before you have checked anything."],
+    d: "Pause. Contact the organization directly, using a number or app you already trust." },
+  urgency: { k: "URGENCY", t: "“Act within 10 minutes.”",
+    s: "Deadlines prevent checking and discussion.",
+    p: ["A short deadline leaves no time to ask a colleague or check the facts.", "Real deadlines are rarely enforced through an unexpected message."],
+    d: "Ask for more time, and verify with a colleague or a known contact." },
+  trust: { k: "TRUST", t: "“I am from support.”",
+    s: "Impersonating IT, a bank, a government office or a senior manager borrows their authority.",
+    p: ["Caller ID and email display names can be faked.", "Anyone who asks for a code, a password or a remote access tool should be treated with suspicion."],
+    d: "Call back on a number you look up yourself. Never give codes to a caller." },
+  reward: { k: "REWARD", t: "“You won a prize.”",
+    s: "Free gifts and lottery wins attract people who never expected them.",
+    p: ["Scammers often ask for a fee, a tax or bank details to “release” the prize.", "If you did not enter a competition, a win is not real."],
+    d: "If you did not enter it, it is a scam. Never pay fees to receive a prize." },
+
+  /* 08 Ransomware prevention */
+  "rw-patch": { k: "PREVENTION", t: "Keep software and systems updated.",
+    s: "Many ransomware attacks use flaws that already have fixes available.",
+    p: ["Enable automatic updates for operating systems, browsers and apps.", "Restart devices after updates so the fixes take effect."],
+    d: "Install updates the same day when you can, and restart when prompted." },
+  "rw-backup": { k: "PREVENTION", t: "Back up important files regularly — ideally offline.",
+    s: "A good backup lets you recover without paying a criminal.",
+    p: ["A common rule is 3-2-1: three copies, on two types of storage, with one copy offline or offsite.", "Backups that stay connected to the network can be encrypted too.", "A backup you have never restored from is not proven to work."],
+    d: "Restore a test file once a month to prove that the backup works." },
+  "rw-sources": { k: "PREVENTION", t: "Only download from trusted, official sources.",
+    s: "Cracked software and “free” tools are common carriers of ransomware.",
+    p: ["Use official app stores and vendor websites.", "Be wary of download links sent to you in messages."],
+    d: "Check the publisher and the web address before you install anything." },
+  "rw-attach": { k: "PREVENTION", t: "Don't open unexpected attachments or macros.",
+    s: "Office documents can run macros that install malware.",
+    p: ["An attachment you did not expect is a warning, even if the file looks like a familiar document.", "Keep macros disabled unless you truly need them."],
+    d: "Confirm with the sender through another channel before opening it." },
+  "rw-alert": { k: "PREVENTION", t: "Stay alert: awareness stops most ransomware at the door.",
+    s: "Ransomware usually starts with a phishing email, a stolen password or an exposed service.",
+    p: ["Reporting odd behaviour early limits how far the attack can spread.", "Staff who recognise a suspicious message are the first line of defence."],
+    d: "Report strange files, messages or slow systems immediately." },
+
+  /* 09 Public Wi-Fi */
+  "wifi-banking": { k: "PUBLIC WI-FI", t: "Avoid sensitive transactions (banking, shopping) when possible",
+    s: "Banking and payments carry the most risk on unknown networks.",
+    p: ["Attackers on the same network can try to intercept or redirect traffic.", "Your mobile data connection is usually safer for banking."],
+    d: "Use your mobile data for banking and payments." },
+  "wifi-name": { k: "PUBLIC WI-FI", t: "Verify the exact network name before connecting",
+    s: "A hotspot with a similar name can be an evil twin set up to catch you.",
+    p: ["Attackers copy a café's network name so that devices connect to them automatically.", "Ask staff for the exact name, and be wary of duplicate or similar names."],
+    d: "Connect only to the network the venue confirms." },
+  "wifi-https": { k: "PUBLIC WI-FI", t: "Use HTTPS sites — check for the padlock",
+    s: "HTTPS encrypts traffic between your device and the site, which makes interception much harder.",
+    p: ["A padlock does not prove a site is genuine. Check the domain spelling too.", "Encryption protects the connection, not the content of a fake site."],
+    d: "Type important addresses yourself, or use a bookmark you saved earlier." },
+  "wifi-auto": { k: "PUBLIC WI-FI", t: "Turn off auto-connect to open networks",
+    s: "Devices that join known networks automatically can connect to a spoofed network without asking you.",
+    p: ["Old saved networks can be impersonated by name.", "Auto-connect is convenient, but it removes your chance to notice a wrong network."],
+    d: "Turn off auto-join for open networks in your device's Wi-Fi settings." },
+  "wifi-vpn": { k: "PUBLIC WI-FI", t: "Use mobile data or a VPN for anything important",
+    s: "A VPN encrypts the traffic between your device and the VPN server.",
+    p: ["A reputable VPN protects the connection, but it does not protect you from phishing or malware.", "Free VPN services vary a lot in trustworthiness."],
+    d: "Choose a well-known VPN provider, or simply use your mobile network." },
+  "wifi-forget": { k: "PUBLIC WI-FI", t: "Disconnect and forget the network when finished",
+    s: "Forgetting a network stops your device from rejoining it automatically.",
+    p: ["A forgotten network cannot reconnect your device without your action."],
+    d: "Disconnect and remove the saved network once you are done." },
+
+  /* 10 If hacked */
+  stop: { k: "STEP 1", t: "STOP", big: false,
+    s: "Stop interacting with the suspicious message.",
+    p: ["Do not reply, click links, enter codes or download files.", "If you have already entered details, move to step 2 immediately."],
+    d: "If you suspect malware, disconnect the device from the network and keep it switched on, so that evidence is not lost." },
+  secure: { k: "STEP 2", t: "SECURE",
+    s: "Change affected passwords and enable MFA.",
+    p: ["Change passwords from a clean device, not from the one you think is compromised.", "Check email forwarding rules, recovery phone numbers and the list of logged-in devices.", "Sign out other sessions and remove apps you do not recognise."],
+    d: "Start with your email and bank accounts, because they can be used to reset others." },
+  report: { k: "STEP 3", t: "REPORT",
+    s: "Tell the right person or your IT support team.",
+    p: ["At work, tell IT or the security team quickly.", "If money or identity is involved, contact your bank and report to the police or your national cybercrime authority.", "In India, report online financial fraud at cybercrime.gov.in or call the helpline 1930."],
+    d: "Report fast. Early reports give banks the best chance to freeze transactions." },
+  recover: { k: "STEP 4", t: "RECOVER",
+    s: "Restore safely and monitor your accounts.",
+    p: ["Restore from a clean backup once the device has been cleaned.", "Watch bank statements and account activity for unusual behaviour.", "Keep notes of what happened and when, to help the people helping you."],
+    d: "Do not reinstall over an infected system without checking that it is clean." },
+
+  /* 11 Numbers */
+  stat60: { k: "60%", t: "of data breaches involve a human element — a click, a call, a mistake.", big: true,
+    s: "The human side of breaches is the largest and most common weakness.",
+    p: ["This figure comes from the Verizon 2025 Data Breach Investigations Report, cited in this deck.", "Human error and social manipulation remain major factors in breaches."],
+    d: "Awareness training targets the most common entry point, which is why it has such high value." },
+  stat444: { k: "$4.44M", t: "average global cost of a data breach in 2025.", big: true,
+    s: "Breaches are expensive, and the costs go far beyond the technical fix.",
+    p: ["This figure comes from the IBM Cost of a Data Breach Report 2025, cited in this deck.", "Costs typically include investigation, response, lost business and legal obligations."],
+    d: "Prevention costs far less than recovery." },
+  stat1: { k: "#1", t: "Phishing remains the most common way attackers first get in.", big: true,
+    s: "Email and messages are cheap for attackers to send at scale.",
+    p: ["Phishing works on people, not systems, so a patched machine can still be fooled.", "Many breaches begin with one successful message."],
+    d: "Pause before you click, and verify anything unexpected." },
+  stat1click: { k: "1 click", t: "is often all it takes — which is why awareness beats reaction.", big: true,
+    s: "A single click can install malware or hand over credentials.",
+    p: ["Speed matters. The faster a suspicious click is reported, the less damage it causes.", "Awareness prevents the click, while response limits the damage after it."],
+    d: "Build the habit of pausing before you click, share, download or approve." },
+
+  /* 12 Five-second check */
+  "check-stop": { k: "STOP", t: "Is this unexpected?",
+    s: "Unexpected messages about money, accounts, deliveries or “urgent” problems deserve a second look.",
+    p: ["Take a moment before you act on anything unexpected.", "Unexpected requests are the easiest for attackers to exploit."],
+    d: "If something is unexpected, stop and do not act yet." },
+  "check-think": { k: "THINK", t: "What is it asking me to do?",
+    s: "Name the action being requested before you do anything.",
+    p: ["Is it asking you to click, log in, pay, share a code, download a file or approve a request?", "Any request for codes, money or access is a red flag."],
+    d: "Name the action. If it asks for secrets or money, be suspicious." },
+  "check-verify": { k: "VERIFY", t: "Can I confirm it independently?",
+    s: "Confirm through a source you already trust, not through the message itself.",
+    p: ["Use a known contact, the official app, or a website you type in yourself.", "Do not use the phone number or links in the suspicious message."],
+    d: "Confirm through a separate channel you trust, then act." }
+};
+
+const groups = {
+  fundamentals: ["devices", "identity", "data", "networks"],
+  threats: ["phishing", "malware", "takeover", "ransomware", "social", "datatheft"],
+  actors: ["blackhat", "grayhat", "whitehat"],
+  lifecycle: ["recon", "deception", "initial", "impact", "response"],
+  flags: ["flag-urgency", "flag-sender", "flag-links", "flag-secrets", "flag-spelling", "flag-offers"],
+  pw: ["password", "mfa"],
+  manip: ["fear", "urgency", "trust", "reward"],
+  prevent: ["rw-patch", "rw-backup", "rw-sources", "rw-attach", "rw-alert"],
+  wifi: ["wifi-banking", "wifi-name", "wifi-https", "wifi-auto", "wifi-vpn", "wifi-forget"],
+  hacked: ["stop", "secure", "report", "recover"],
+  stats: ["stat60", "stat444", "stat1", "stat1click"],
+  check: ["check-stop", "check-think", "check-verify"]
+};
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+/* Build the clickable cards from the content above */
+document.querySelectorAll("[data-grid]").forEach(function (box) {
+  const ids = groups[box.dataset.grid] || [];
+  const isLine = box.classList.contains("stack");
+  ids.forEach(function (id) {
+    const t = T[id];
+    const b = el("button", "card" + (isLine ? " line" : "") + (t.big ? " big" : ""));
+    b.type = "button";
+    b.dataset.topic = id;
+    if (t.c) b.dataset.c = t.c;
+    if (isLine) {
+      const body = el("span", "body");
+      body.appendChild(el("span", "k", t.k));
+      body.appendChild(el("h3", null, t.t));
+      b.appendChild(body);
+      b.appendChild(el("span", "more", "Details →"));
+    } else {
+      b.appendChild(el("span", "k", t.k));
+      b.appendChild(el("h3", null, t.t));
+      b.appendChild(el("p", null, t.s));
+      b.appendChild(el("span", "more", "Learn more →"));
+    }
+    box.appendChild(b);
+  });
+});
+
+/* Detail panel */
+const dlg = document.getElementById("dlg");
+let lastTrigger = null;
+
+function openTopic(id) {
+  const t = T[id];
+  if (!t) return;
+  lastTrigger = document.activeElement;
+  document.getElementById("dlg-k").textContent = t.k;
+  document.getElementById("dlg-t").textContent = t.t;
+  document.getElementById("dlg-s").textContent = t.s;
+  const ul = document.getElementById("dlg-p");
+  ul.innerHTML = "";
+  t.p.forEach(function (x) { ul.appendChild(el("li", null, x)); });
+  document.getElementById("dlg-d").textContent = t.d;
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+  document.getElementById("dlg-close").focus();
+}
+
+document.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-topic]");
+  if (b) openTopic(b.dataset.topic);
+});
+document.getElementById("dlg-close").addEventListener("click", function () { dlg.close(); });
+dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", function () { if (lastTrigger) lastTrigger.focus(); });
+</script>
